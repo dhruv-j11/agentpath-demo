@@ -1,0 +1,12 @@
+{
+  "name": "agentpath-demo",
+  "private": true,
+  "description": "A small checkout page and its Playwright test, with AgentPath checking test changes in pull requests.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

@@ -1,0 +1,13 @@
+name: test-changes
+on: pull_request
+permissions: { contents: read }
+jobs:
+  agentpath:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # audit needs the merge base
+      - uses: dhruv-j11/agentpath@v0
+        with:
+          paths: e2e
+          rerun: true              # run the old version of each changed test on this build
