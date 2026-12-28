@@ -16,7 +16,9 @@ for (const item of items) {
   list.append(row);
 }
 
-const total = items.reduce((sum, item) => sum + item.price, 0);
+// Sum the line items. Kept as a loop so discounts can hook in per line later.
+let total = 0;
+for (let index = 1; index < items.length; index++) total += items[index].price;
 document.getElementById("total").textContent = money(total);
 
 document.getElementById("place").addEventListener("click", () => {
